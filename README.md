@@ -16,6 +16,8 @@ Das Bau-Zeichen unter "Actions" zeigt den Stand der maschinellen Prüfung: grün
 | `Architektur/Spur.lean` | Σ_{j=1}^{N−1} 1/λ_j = (N² − 1)/12 mit λ_j = 4 sin²(πj/N); für N = 36: 1295/12 |
 | `Architektur/Knoten.lean` | Sinus-Muster um s bleibt mit Halt unverändert (Knoten bei s und s + N/2), Kosinus-Muster verschiebt sich, Nullmodus ist mit Halt nicht mehr 0 |
 | `Architektur/Einrasten.lean` | Ist der Zustand stationär, gilt Σ δ_i = κ·sin θ₀, also Σ δ_i ≤ κ |
+| `Architektur/Relativitaet.lean` | Schub mit Schnelligkeit φ: Intervall t² − x² bleibt erhalten, Schübe addieren die Schnelligkeiten, Zeitdehnung t / cosh φ, cosh φ = 1/√(1 − v²) |
+| `Architektur/RingWelle.lean` | Wellengleichung auf dem Ring: 4 sin²(ω/2) = s²·λ + μ² ergibt E² − q² = μ²; jede solche Welle ist ein Schub der Ruhewelle (μ, 0) |
 
 Bauen: `lake exe cache get` und danach `lake build`.
 
