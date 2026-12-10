@@ -1,0 +1,17 @@
+name: Bau
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  bau:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dateien holen
+        uses: actions/checkout@v4
+      - name: Lean bauen
+        uses: leanprover/lean-action@v1
+        with:
+          build-args: "--wfail"

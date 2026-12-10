@@ -1,0 +1,10 @@
+name = "Architektur"
+defaultTargets = ["Architektur"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "5d8b585cd166e21b9f6ecb20a5c42f1c2076b3a8"
+
+[[lean_lib]]
+name = "Architektur"
