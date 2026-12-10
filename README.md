@@ -1,5 +1,7 @@
 # Architektur: Lean-Dateien / Lean files
 
+[![Bau](https://github.com/Zeta109/architektur-lean/actions/workflows/bau.yml/badge.svg)](https://github.com/Zeta109/architektur-lean/actions)
+
 **Deutsch**
 
 Rein mathematische Aussagen der Architektur als Lean-4-Dateien (mit Mathlib). Alle Aussagen sind dimensionslos. Keine Naturkonstante und keine klassische Größe geht ein.
