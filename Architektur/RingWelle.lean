@@ -61,27 +61,23 @@ theorem welle_ist_schub (μ q E : ℝ) (hμ : 0 < μ) (hE : 0 < E)
       (E, q) = schub (-φ) (μ, 0) := by
   have hμ0 : μ ≠ 0 := hμ.ne'
   have hE0 : E ≠ 0 := hE.ne'
-  have hc : E = μ * cosh (arsinh (q / μ)) := by
-    rw [Real.cosh_arsinh]
+  obtain ⟨φ, hφ⟩ : ∃ φ : ℝ, φ = arsinh (q / μ) := ⟨_, rfl⟩
+  have hc : E = μ * cosh φ := by
+    rw [hφ, Real.cosh_arsinh]
     have h1 : 1 + (q / μ) ^ 2 = (E / μ) ^ 2 := by
       field_simp
       linarith
     rw [h1, Real.sqrt_sq (by positivity)]
     field_simp
-  have hs : q = μ * sinh (arsinh (q / μ)) := by
-    rw [Real.sinh_arsinh]
+  have hs : q = μ * sinh φ := by
+    rw [hφ, Real.sinh_arsinh]
     field_simp
-  refine ⟨arsinh (q / μ), hc, hs, ?_, ?_⟩
-  · rw [Real.tanh_eq_sinh_div_cosh]
-    conv_lhs => rw [hc, hs]
-    field_simp
-    positivity
+  refine ⟨φ, hc, hs, ?_, ?_⟩
+  · rw [Real.tanh_eq_sinh_div_cosh, hc, hs, mul_div_mul_left _ _ hμ0]
   · refine Prod.ext ?_ ?_
     · simp only [schub, Real.cosh_neg, Real.sinh_neg]
-      rw [hc]
-      ring
+      linarith [hc]
     · simp only [schub, Real.cosh_neg, Real.sinh_neg]
-      rw [hs]
-      ring
+      linarith [hs]
 
 end Architektur.RingWelle
