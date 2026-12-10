@@ -18,6 +18,7 @@ Das Bau-Zeichen unter "Actions" zeigt den Stand der maschinellen Prüfung: grün
 | `Architektur/Einrasten.lean` | Ist der Zustand stationär, gilt Σ δ_i = κ·sin θ₀, also Σ δ_i ≤ κ |
 | `Architektur/Relativitaet.lean` | Schub mit Schnelligkeit φ: Intervall t² − x² bleibt erhalten, Schübe addieren die Schnelligkeiten, Zeitdehnung t / cosh φ, cosh φ = 1/√(1 − v²) |
 | `Architektur/RingWelle.lean` | Wellengleichung auf dem Ring: 4 sin²(ω/2) = s²·λ + μ² ergibt E² − q² = μ²; jede solche Welle ist ein Schub der Ruhewelle (μ, 0) |
+| `Architektur/Form.lean` | Die Form x² − t²/κ bleibt unter dem Schub erhalten, ihre Nullrichtung ebenfalls; κ = 0 lässt die Zeit unverändert; dieselbe Form in der Kette: a² − 6ab + b² = (a − 3b)² − (2√2·b)², 3² − (2√2)² = 1 |
 
 Bauen: `lake exe cache get` und danach `lake build`.
 
