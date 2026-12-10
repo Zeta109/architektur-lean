@@ -40,7 +40,7 @@ theorem orth (N : ℕ) (ω : ℂ) (hω : IsPrimitiveRoot ω N) (k l : ℕ) (hk :
     simp [h1]
   · have hne : ω ^ k * (ω ^ l)⁻¹ ≠ 1 := by
       intro h1
-      exact h (hω.pow_inj hk hl (mul_inv_eq_one.mp h1))
+      exact h (hω.pow_inj hk hl ((mul_inv_eq_one₀ (pow_ne_zero l hω0)).mp h1))
     have e1 : (ω ^ k) ^ N = 1 := by
       rw [← pow_mul, mul_comm k N, pow_mul, hω.pow_eq_one, one_pow]
     have e2 : (ω ^ l) ^ N = 1 := by
@@ -106,6 +106,7 @@ theorem summe_quadrat (n : ℕ) :
     push_cast
     ring
 
+set_option maxHeartbeats 1000000 in
 /-- DE: (z − 1)(z⁻¹ − 1) = λ_j für z = e^{2π i j/N}. -/
 theorem kette_lam (N j : ℕ) (hN : N ≠ 0) :
     (Complex.exp (2 * π * Complex.I / N) ^ j - 1) *
@@ -113,7 +114,7 @@ theorem kette_lam (N j : ℕ) (hN : N ≠ 0) :
   have hN' : (N : ℂ) ≠ 0 := by exact_mod_cast hN
   set θ : ℝ := 2 * π * j / N with hθ
   have hz : Complex.exp (2 * π * Complex.I / N) ^ j = Complex.exp ((θ : ℂ) * Complex.I) := by
-    rw [← Complex.exp_nat_mul]
+    rw [← Complex.exp_natCast_mul]
     congr 1
     rw [hθ]
     push_cast
@@ -214,12 +215,13 @@ theorem spur (N : ℕ) (hN : 2 ≤ N) :
   have hc : ∑ j ∈ Ico 1 N, ((1 / lam N (j : ℝ) : ℝ) : ℂ)
       = ((∑ j ∈ Ico 1 N, 1 / lam N (j : ℝ) : ℝ) : ℂ) := (Complex.ofReal_sum _ _).symm
   rw [hc] at hsum
+  generalize (∑ j ∈ Ico 1 N, 1 / lam N (j : ℝ)) = S at hsum ⊢
   apply Complex.ofReal_injective
   push_cast
   apply mul_left_cancel₀ (pow_ne_zero 2 hN')
   linear_combination hsum
 
-theorem spur_36 : ∑ j ∈ Ico 1 36, 1 / lam 36 (j : ℝ) = 1295 / 12 := by
+theorem spur_36 : ∑ j ∈ Ico (1 : ℕ) 36, 1 / lam 36 (j : ℝ) = 1295 / 12 := by
   rw [spur 36 (by norm_num)]
   norm_num
 
