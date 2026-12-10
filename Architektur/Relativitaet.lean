@@ -64,7 +64,7 @@ theorem faktor (φ : ℝ) : cosh φ = 1 / √(1 - tanh φ ^ 2) := by
   have h1 : 1 - tanh φ ^ 2 = (1 / cosh φ) ^ 2 := by
     rw [Real.tanh_eq_sinh_div_cosh]
     field_simp
-    linear_combination -h
+    linear_combination h
   rw [h1, Real.sqrt_sq (by positivity)]
   field_simp
 
