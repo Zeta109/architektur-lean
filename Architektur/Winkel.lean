@@ -87,7 +87,7 @@ theorem ableitung_thetaW : HasDerivAt thetaW (-(5 / (4 * √15))) 1 := by
   have e : -(1 / √(1 - kos 1 ^ 2)) * (5 / 16) = -(5 / (4 * √15)) := by
     have hne : √15 ≠ 0 := ne_of_gt h15
     rw [hs]
-    field_simp <;> norm_num
+    field_simp; norm_num
   rw [e] at hc
   exact hc
 

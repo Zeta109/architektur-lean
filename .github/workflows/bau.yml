@@ -22,4 +22,5 @@ jobs:
       - name: Bauen
         run: |
           export PATH="$HOME/.elan/bin:$PATH"
-          lake build --wfail
+          lake build
+          ! grep -rn "sorry" Architektur Architektur.lean

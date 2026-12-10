@@ -53,7 +53,7 @@ theorem lap_aux_cos (a x : ℝ) :
   have hx := Real.sin_sq_add_cos_sq x
   linear_combination (-4 * cos a) * hx
 
-theorem lap_sinMuster (N : ℕ) (hN : (N : ℝ) ≠ 0) (j : ℕ) (s i : ℤ) :
+theorem lap_sinMuster (N : ℕ) (_hN : (N : ℝ) ≠ 0) (j : ℕ) (s i : ℤ) :
     lap (sinMuster N j s) i = (4 * sin (π * j / N) ^ 2) * sinMuster N j s i := by
   unfold lap sinMuster
   have e1 : 2 * π * j * (((i + 1 : ℤ) : ℝ) - s) / N
@@ -65,7 +65,7 @@ theorem lap_sinMuster (N : ℕ) (hN : (N : ℝ) ≠ 0) (j : ℕ) (s i : ℤ) :
   rw [e1, e2]
   exact lap_aux_sin _ _
 
-theorem lap_cosMuster (N : ℕ) (hN : (N : ℝ) ≠ 0) (j : ℕ) (s i : ℤ) :
+theorem lap_cosMuster (N : ℕ) (_hN : (N : ℝ) ≠ 0) (j : ℕ) (s i : ℤ) :
     lap (cosMuster N j s) i = (4 * sin (π * j / N) ^ 2) * cosMuster N j s i := by
   unfold lap cosMuster
   have e1 : 2 * π * j * (((i + 1 : ℤ) : ℝ) - s) / N
@@ -128,6 +128,6 @@ theorem lap_konstant (i : ℤ) : lap (fun _ => (1 : ℝ)) i = 0 := by
 EN: With hold κ > 0 at s, (L + hold)(1) at site s equals κ, not 0. -/
 theorem halt_konstant (κ : ℝ) (s : ℤ) : halt κ s (fun _ => (1 : ℝ)) s = κ := by
   unfold halt lap
-  simp <;> norm_num
+  simp; norm_num
 
 end Architektur
