@@ -31,17 +31,16 @@ noncomputable def phiRate (g : ℝ) (δ : ZMod N → ℝ) (θ φ : ZMod N → �
 theorem ring_summe (θ : ZMod N → ℝ) :
     ∑ i : ZMod N, (sin (θ (i + 1) - θ i) + sin (θ (i - 1) - θ i)) = 0 := by
   rw [Finset.sum_add_distrib]
-  have h := (Equiv.addRight (1 : ZMod N)).sum_comp (fun i => sin (θ (i - 1) - θ i))
-  simp only [Equiv.coe_addRight, add_sub_cancel_right] at h
-  have h0 : ∀ i : ZMod N, sin (θ (i + 1) - θ i) + sin (θ i - θ (i + 1)) = 0 := by
-    intro i
-    have : θ i - θ (i + 1) = -(θ (i + 1) - θ i) := by ring
-    rw [this, Real.sin_neg]
-    ring
-  have h1 : ∑ i : ZMod N, (sin (θ (i + 1) - θ i) + sin (θ i - θ (i + 1))) = 0 :=
-    Finset.sum_eq_zero (fun i _ => h0 i)
-  rw [Finset.sum_add_distrib] at h1
-  linarith [h, h1]
+  have h : ∑ i : ZMod N, sin (θ (i + 1 - 1) - θ (i + 1))
+      = ∑ i : ZMod N, sin (θ (i - 1) - θ i) :=
+    Equiv.sum_comp (Equiv.addRight (1 : ZMod N)) (fun i => sin (θ (i - 1) - θ i))
+  simp only [add_sub_cancel_right] at h
+  rw [← h, ← Finset.sum_add_distrib]
+  apply Finset.sum_eq_zero
+  intro i _
+  have : θ i - θ (i + 1) = -(θ (i + 1) - θ i) := by ring
+  rw [this, Real.sin_neg]
+  ring
 
 /-- DE: Die Kopplungs-Terme zwischen den Schichten heben sich auf.
 EN: The coupling terms between the layers cancel. -/

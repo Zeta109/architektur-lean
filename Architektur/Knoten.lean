@@ -41,37 +41,41 @@ noncomputable def sinMuster (N : ℕ) (j : ℕ) (s : ℤ) (i : ℤ) : ℝ :=
 noncomputable def cosMuster (N : ℕ) (j : ℕ) (s : ℤ) (i : ℤ) : ℝ :=
   cos (2 * π * j * ((i : ℝ) - s) / N)
 
+theorem lap_aux_sin (a x : ℝ) :
+    2 * sin a - sin (a + 2 * x) - sin (a - 2 * x) = 4 * sin x ^ 2 * sin a := by
+  rw [Real.sin_add, Real.sin_sub, Real.sin_two_mul, Real.cos_two_mul]
+  have hx := Real.sin_sq_add_cos_sq x
+  linear_combination (-4 * sin a) * hx
+
+theorem lap_aux_cos (a x : ℝ) :
+    2 * cos a - cos (a + 2 * x) - cos (a - 2 * x) = 4 * sin x ^ 2 * cos a := by
+  rw [Real.cos_add, Real.cos_sub, Real.sin_two_mul, Real.cos_two_mul]
+  have hx := Real.sin_sq_add_cos_sq x
+  linear_combination (-4 * cos a) * hx
+
 theorem lap_sinMuster (N : ℕ) (hN : (N : ℝ) ≠ 0) (j : ℕ) (s i : ℤ) :
     lap (sinMuster N j s) i = (4 * sin (π * j / N) ^ 2) * sinMuster N j s i := by
   unfold lap sinMuster
-  set a : ℝ := 2 * π * j * ((i : ℝ) - s) / N with ha
-  set h : ℝ := 2 * π * j / N with hh
-  have e1 : 2 * π * j * (((i + 1 : ℤ) : ℝ) - s) / N = a + h := by
-    rw [ha, hh]; push_cast; field_simp; ring
-  have e2 : 2 * π * j * (((i - 1 : ℤ) : ℝ) - s) / N = a - h := by
-    rw [ha, hh]; push_cast; field_simp; ring
-  rw [e1, e2, Real.sin_add, Real.sin_sub]
-  have h3 : 2 - 2 * cos h = 4 * sin (π * j / N) ^ 2 := by
-    rw [zwei_minus_zwei_cos h, hh]
-    congr 2
-    field_simp
-  nlinarith [h3, Real.sin_sq_add_cos_sq a]
+  have e1 : 2 * π * j * (((i + 1 : ℤ) : ℝ) - s) / N
+      = 2 * π * j * ((i : ℝ) - s) / N + 2 * (π * j / N) := by
+    push_cast; ring
+  have e2 : 2 * π * j * (((i - 1 : ℤ) : ℝ) - s) / N
+      = 2 * π * j * ((i : ℝ) - s) / N - 2 * (π * j / N) := by
+    push_cast; ring
+  rw [e1, e2]
+  exact lap_aux_sin _ _
 
 theorem lap_cosMuster (N : ℕ) (hN : (N : ℝ) ≠ 0) (j : ℕ) (s i : ℤ) :
     lap (cosMuster N j s) i = (4 * sin (π * j / N) ^ 2) * cosMuster N j s i := by
   unfold lap cosMuster
-  set a : ℝ := 2 * π * j * ((i : ℝ) - s) / N with ha
-  set h : ℝ := 2 * π * j / N with hh
-  have e1 : 2 * π * j * (((i + 1 : ℤ) : ℝ) - s) / N = a + h := by
-    rw [ha, hh]; push_cast; field_simp; ring
-  have e2 : 2 * π * j * (((i - 1 : ℤ) : ℝ) - s) / N = a - h := by
-    rw [ha, hh]; push_cast; field_simp; ring
-  rw [e1, e2, Real.cos_add, Real.cos_sub]
-  have h3 : 2 - 2 * cos h = 4 * sin (π * j / N) ^ 2 := by
-    rw [zwei_minus_zwei_cos h, hh]
-    congr 2
-    field_simp
-  nlinarith [h3, Real.sin_sq_add_cos_sq a]
+  have e1 : 2 * π * j * (((i + 1 : ℤ) : ℝ) - s) / N
+      = 2 * π * j * ((i : ℝ) - s) / N + 2 * (π * j / N) := by
+    push_cast; ring
+  have e2 : 2 * π * j * (((i - 1 : ℤ) : ℝ) - s) / N
+      = 2 * π * j * ((i : ℝ) - s) / N - 2 * (π * j / N) := by
+    push_cast; ring
+  rw [e1, e2]
+  exact lap_aux_cos _ _
 
 /-- DE: Das Sinus-Muster hat an der Stelle s den Wert 0.
 EN: The sine pattern is 0 at site s. -/
@@ -124,6 +128,6 @@ theorem lap_konstant (i : ℤ) : lap (fun _ => (1 : ℝ)) i = 0 := by
 EN: With hold κ > 0 at s, (L + hold)(1) at site s equals κ, not 0. -/
 theorem halt_konstant (κ : ℝ) (s : ℤ) : halt κ s (fun _ => (1 : ℝ)) s = κ := by
   unfold halt lap
-  simp
+  simp <;> norm_num
 
 end Architektur
