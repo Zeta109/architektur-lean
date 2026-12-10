@@ -106,46 +106,45 @@ theorem summe_quadrat (n : ℕ) :
     push_cast
     ring
 
-set_option maxHeartbeats 1000000 in
-/-- DE: (z − 1)(z⁻¹ − 1) = λ_j für z = e^{2π i j/N}. -/
-theorem kette_lam (N j : ℕ) (hN : N ≠ 0) :
-    (Complex.exp (2 * π * Complex.I / N) ^ j - 1) *
-      ((Complex.exp (2 * π * Complex.I / N) ^ j)⁻¹ - 1) = ((lam N (j : ℝ) : ℝ) : ℂ) := by
-  have hN' : (N : ℂ) ≠ 0 := by exact_mod_cast hN
-  set θ : ℝ := 2 * π * j / N with hθ
-  have hz : Complex.exp (2 * π * Complex.I / N) ^ j = Complex.exp ((θ : ℂ) * Complex.I) := by
-    rw [← Complex.exp_natCast_mul]
-    congr 1
-    rw [hθ]
-    push_cast
-    ring
-  rw [hz, ← Complex.exp_neg]
+theorem exp_pot (N j : ℕ) :
+    Complex.exp (2 * π * Complex.I / N) ^ j
+      = Complex.exp (((2 * π * j / N : ℝ) : ℂ) * Complex.I) := by
+  rw [← Complex.exp_natCast_mul]
+  congr 1
+  push_cast
+  ring
+
+theorem exp_paar (θ : ℝ) :
+    (Complex.exp ((θ : ℂ) * Complex.I) - 1) * (Complex.exp (-((θ : ℂ) * Complex.I)) - 1)
+      = ((2 - 2 * Real.cos θ : ℝ) : ℂ) := by
   have e1 := Complex.exp_mul_I (θ : ℂ)
   have e2 := Complex.exp_mul_I (-(θ : ℂ))
   rw [Complex.cos_neg, Complex.sin_neg, neg_mul] at e2
   have hm : Complex.exp ((θ : ℂ) * Complex.I) * Complex.exp (-((θ : ℂ) * Complex.I)) = 1 := by
-    rw [← Complex.exp_add]; simp
+    rw [← Complex.exp_add]
+    simp
   have hc : Complex.exp ((θ : ℂ) * Complex.I) + Complex.exp (-((θ : ℂ) * Complex.I))
       = ((2 * Real.cos θ : ℝ) : ℂ) := by
-    rw [e1, e2]
+    rw [e1, e2, Complex.ofReal_mul, Complex.ofReal_cos]
     push_cast
     ring
-  have h4 : (Complex.exp ((θ : ℂ) * Complex.I) - 1) *
-        (Complex.exp (-((θ : ℂ) * Complex.I)) - 1)
-      = ((2 - 2 * Real.cos θ : ℝ) : ℂ) := by
-    have : (Complex.exp ((θ : ℂ) * Complex.I) - 1) *
+  have h5 : (Complex.exp ((θ : ℂ) * Complex.I) - 1) *
         (Complex.exp (-((θ : ℂ) * Complex.I)) - 1)
         = 2 - (Complex.exp ((θ : ℂ) * Complex.I) + Complex.exp (-((θ : ℂ) * Complex.I))) := by
-      linear_combination hm
-    rw [this, hc]
-    push_cast
-    ring
-  rw [h4]
+    linear_combination hm
+  rw [h5, hc]
+  push_cast
+  ring
+
+theorem kette_lam (N j : ℕ) :
+    (Complex.exp (2 * π * Complex.I / N) ^ j - 1) *
+      ((Complex.exp (2 * π * Complex.I / N) ^ j)⁻¹ - 1) = ((lam N (j : ℝ) : ℝ) : ℂ) := by
+  rw [exp_pot, ← Complex.exp_neg, exp_paar]
   congr 1
   unfold lam
-  rw [zwei_minus_zwei_cos θ, hθ]
-  congr 2
-  ring
+  rw [zwei_minus_zwei_cos]
+  have : 2 * π * (j : ℝ) / N / 2 = π * j / N := by ring
+  rw [this]
 
 theorem spur (N : ℕ) (hN : 2 ≤ N) :
     ∑ j ∈ Ico 1 N, 1 / lam N (j : ℝ) = ((N : ℝ) ^ 2 - 1) / 12 := by
@@ -174,7 +173,7 @@ theorem spur (N : ℕ) (hN : 2 ≤ N) :
       rw [inv_pow, hzN]; simp
     have hA := F_wert _ N hz1 hzN
     have hB := F_wert _ N hz2 hzN2
-    have hP := kette_lam N j hN0
+    have hP := kette_lam N j
     have hlam : lam N (j : ℝ) ≠ 0 := by
       unfold lam
       have hpos : 0 < sin (π * (j : ℝ) / N) := by
