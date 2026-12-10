@@ -6,3 +6,4 @@ import Architektur.Einrasten
 import Architektur.Spur
 import Architektur.Relativitaet
 import Architektur.RingWelle
+import Architektur.Form
