@@ -1,17 +1,25 @@
 name: Bau
-
 on:
   push:
   pull_request:
   workflow_dispatch:
-
 jobs:
   bau:
+    name: Lean bauen
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
-      - name: Dateien holen
-        uses: actions/checkout@v4
-      - name: Lean bauen
-        uses: leanprover/lean-action@v1
-        with:
-          build-args: "--wfail"
+      - uses: actions/checkout@v4
+      - name: Lean installieren
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Abhaengigkeiten holen
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake update
+          lake exe cache get
+      - name: Bauen
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake build --wfail
