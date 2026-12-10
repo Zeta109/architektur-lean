@@ -11,6 +11,7 @@ Das Bau-Zeichen unter "Actions" zeigt den Stand der maschinellen Prüfung: grün
 | `Architektur/Winkel.lean` | cos θ = −1/4, θ = arccos(−1/4); cos ϑ(w) = (w−2)/(w+3), bei w = 1 gleich −1/4; dϑ/dw bei w = 1 gleich −5/(4·√15) |
 | `Architektur/Frequenz.lean` | λ = 2(1 − cos θ) = 5/2, ω = √λ = √10/2 |
 | `Architektur/DieSechsunddreissig.lean` | 36 = 2²·3² = 6²; Spiegelung j ↔ 36 − j: 17 Paare und die feste 18; Eigenwerte λ_j = 4 sin²(πj/36) gleich für j und 36 − j; Nullmodus 0 |
+| `Architektur/Spur.lean` | Σ_{j=1}^{N−1} 1/λ_j = (N² − 1)/12 mit λ_j = 4 sin²(πj/N); für N = 36: 1295/12 |
 | `Architektur/Knoten.lean` | Sinus-Muster um s bleibt mit Halt unverändert (Knoten bei s und s + N/2), Kosinus-Muster verschiebt sich, Nullmodus ist mit Halt nicht mehr 0 |
 | `Architektur/Einrasten.lean` | Ist der Zustand stationär, gilt Σ δ_i = κ·sin θ₀, also Σ δ_i ≤ κ |
 
