@@ -5,3 +5,4 @@ import Architektur.Knoten
 import Architektur.Einrasten
 import Architektur.Spur
 import Architektur.Relativitaet
+import Architektur.RingWelle
