@@ -7,3 +7,6 @@ import Architektur.Spur
 import Architektur.Relativitaet
 import Architektur.RingWelle
 import Architektur.Form
+import Architektur.Gewicht
+import Architektur.Determinante
+import Architektur.Sinusprodukt
